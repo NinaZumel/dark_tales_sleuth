@@ -4,6 +4,7 @@ date: "2026-10-30"
 tags: 
   - Stuart Palmer
   - Ghost Stories Magazine
+  - with html transcription
 ---
 
 Palmer placed two pieces in the April 1930 issue of *Ghost Stories*, one under his own name, and the other under the name "Stanley Horton." I've been able to get a copy of one article, and I'm working on getting hold of the other. Cross your fingers! But even without having both pieces, I still have some interesting things to share about both of them, with you.

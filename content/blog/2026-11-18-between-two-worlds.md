@@ -4,6 +4,7 @@ date: "2026-11-18"
 tags: 
   - Stuart Palmer
   - Ghost Stories Magazine
+  - with html transcription
 ---
 
 Last post, I mentioned two Stuart Palmer pieces from the April 1930 issue of *Ghost Stories*: one I had, and one I didn't. Well now I have the second piece: "Between Two Worlds," the original version of "How Lost Was My Father?" from *Fate* July 1953.
