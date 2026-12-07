@@ -10,9 +10,17 @@ publication_date: February 1929
 
 {% image "./images/redmummy-scarab.png", "A man in explorer gear, with pith helmet, reacts in surprise at a giant beetle." %}
 
-<p class="intro">Did a weird doom follow the scientists who broke into the tomb of Tutankhamen?<br>Everyone has heard rumors—but do you know the truth?<br>
-Here is the "inside" story of an ill-fated attempt to rifle the grave of another Pharaoh. Names are disguised for obvious reasons but the narrative is based on facts.</p>
+<br>
+<div class="featurebox left">
 
+Did a weird doom follow the scientists who broke into the tomb of Tutankhamen? 
+
+Everyone has heard rumors—but do you know the truth?
+
+Here is the "inside" story of an ill-fated attempt to rifle the grave of another Pharaoh. Names are disguised for obvious reasons but the narrative is based on facts.
+
+</div>
+<br>
 
 **LORD CAIRNS** leaped back from the broken masonry of the tomb and slapped savagely at his left hand. Something fell to the ground and then scuttled away into the rocks. He made a wry face and scrutinized his wrist.
 
