@@ -15,17 +15,8 @@
 		<link href="https://github.com/ninazumel" rel="me">
 		<script src="https://kit.fontawesome.com/9bbe6f85f9.js" crossorigin="anonymous"></script>
 		
-		<style>/* minimal implementation */
-/* only (unnumbered) margin notes, no sidenotes */
-/* stripped down from https://github.com/edwardtufte/tufte-css */
-
-/* need this for correct sidenote numbering; but I'm not using sidenotes */
-/*
-body {
-    counter-reset: sidenote-counter; 
-} 
-*/
-
+		<style>/* only (unnumbered) margin notes, no sidenotes */
+/* derived from https://github.com/edwardtufte/tufte-css */
 
 /* since I imagine these will change with different templates */
 :root {
@@ -35,8 +26,17 @@ body {
     --notewidth: 30%; 
     /* content-width + notewidth <  100%. I think you should leave some wiggle room. */
     --note-right-margin: -45%;
-    /* if this margin is -(notewidth), the note will start just on the right border of the text */
-    /* so push it a little to the right (more negative) */
+    /* 
+        if this margin is -(notewidth), the note will start just on the right border of the text 
+        so push it a little to the right (more negative) 
+    */
+    --box-align: center;
+    --blockquote-dec: 10em;
+    /* 
+        blockquotes should be a little shorter 
+        This assumes that left indentation is 2em, which is what it looks like.
+        Subtract way more than 2 em, so that it's way shorter.
+    */
 }
 
 article {
@@ -45,21 +45,27 @@ article {
 
 /* make room for the notes in the article container */
 article > p,
-article > pre,
 article > ul,
 article > details {
     width: var(--content-width);
 }
 
-/* 
-  blockquotes should be a little shorter 
-  This assumes that left indentation is 2em, which is what it looks like.
-  Subtract way more than 2 em, so that it's way shorter.
-  */
-article > blockquote {
-    width: calc(var(--content-width) - 10em); 
+article > pre {
+    width: var(--content-width);
+    white-space: pre-wrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
 }
 
+article > pre code {
+    white-space: inherit;
+    overflow-wrap: inherit;
+    word-break: inherit;
+}
+
+article > blockquote {
+    width: calc(var(--content-width) - var(--blockquote-dec)); 
+}
 
 article > hr {
     max-width: var(--content-width);
@@ -98,7 +104,7 @@ article > p.caption a:active {
 }
 
 article > p.largeintro {
-    text-align:center;
+    text-align: var(--box-align);
     margin-left: 0;
     padding-left: var(--image-padding);
     max-width: var(--image-max); 
@@ -109,7 +115,7 @@ article > p.largeintro {
 }
 
 article > p.intro {
-    text-align:center;
+    text-align: var(--box-align);
     margin-left: 0;
     padding-left: var(--image-padding);
     max-width: var(--image-max); 
@@ -119,7 +125,7 @@ article > p.intro {
 }
 
 article > div.featurebox {
-    text-align: center;  
+    text-align: var(--box-align);  
     margin-left: var(--image-padding);  
     padding: 15px;  
     width: calc(var(--image-max) - var(--image-padding));
@@ -134,6 +140,7 @@ article > div.featurebox.left {
 }
 
 /* like a featurebox, only non-italic */
+/* also, text always left aligned */
 article > div.message-box {
     margin-left: var(--image-padding);  
     padding: 15px;  
@@ -176,45 +183,20 @@ label.margin-toggle {
 /* The mobile fallback: */
 /* making max-width bigger makes the note fall inline sooner */
 @media (max-width: 768px) {  
+    :root {
+        --content-width: 100%;
+        --max-width: 100%;
+        --image-padding: 0;
+        --padding-left: 0;
+        --image-max: 100%;  
+        --box-aligh: left;
+        --blockquote-dec: 0;
+    }
+
     body {
         width: 84%;
         padding-left: 8%;
         padding-right: 8%;
-    }
-
-    hr,
-    article > p,
-    article > blockquote,
-    article > pre, 
-    article > ul,
-    article > details {
-        width: 100%;
-    }
-
-    article > center,
-    article > img,
-    article > hr {
-        max-width: 100%;
-    }
-
-    article > p.largeintro,
-    article > p.intro {
-        text-align: left;
-        max-width: 100%;
-    }
-
-    article > div.featurebox,
-    article > div.featurebox.left,
-    article > div.message-box {
-        text-align: left;
-        width: 100%;
-    }
-
-    article > h1, 
-    article > h2,
-    article > h3,
-    article > h4 {
-        max-width: 100%;
     }
 
     label.margin-toggle {
@@ -813,8 +795,13 @@ hr {
 <article>
 <p class="largeintro">Some uncanny Thing guarded the tomb of the dead Pharaoh—but Lord Cairns was impetuous and unafraid. He learned too late the secret of the mummy!</p>
 <img src="/dark_tales_sleuth/stuart-palmer/red-curse-of-the-mummy/redmummy-scarab-t3Ra4vyKbK-786.png" alt="A man in explorer gear, with pith helmet, reacts in surprise at a giant beetle." loading="lazy" decoding="async" width="786" height="698">
-<p class="intro">Did a weird doom follow the scientists who broke into the tomb of Tutankhamen?<br>Everyone has heard rumors—but do you know the truth?<br>
-Here is the "inside" story of an ill-fated attempt to rifle the grave of another Pharaoh. Names are disguised for obvious reasons but the narrative is based on facts.</p>
+<br>
+<div class="featurebox left">
+<p>Did a weird doom follow the scientists who broke into the tomb of Tutankhamen?</p>
+<p>Everyone has heard rumors—but do you know the truth?</p>
+<p>Here is the &quot;inside&quot; story of an ill-fated attempt to rifle the grave of another Pharaoh. Names are disguised for obvious reasons but the narrative is based on facts.</p>
+</div>
+<br>
 <p><strong>LORD CAIRNS</strong> leaped back from the broken masonry of the tomb and slapped savagely at his left hand. Something fell to the ground and then scuttled away into the rocks. He made a wry face and scrutinized his wrist.</p>
 <p>&quot;The bloody little beggar—he bit me!&quot;</p>
 <p>The professor and I came closer. &quot;What was it?&quot; I asked.</p>
